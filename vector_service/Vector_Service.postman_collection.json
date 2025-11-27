@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Vector Service (Person C)",
+    "description": "API endpoints for the Vector Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8005/health",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8005",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Upsert Vectors",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"points\": [\n    {\n      \"id\": \"{{$guid}}\",\n      \"vector\": [0.1, 0.2, 0.3, 0.4],\n      \"payload\": {\n        \"source\": \"document.pdf\",\n        \"page\": 1\n      }\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8005/vectors",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8005",
+          "path": ["vectors"]
+        }
+      }
+    },
+    {
+      "name": "Search Vectors",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vector\": [0.1, 0.2, 0.3, 0.4],\n  \"top_k\": 5,\n  \"threshold\": 0.0\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8005/search/vector",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8005",
+          "path": ["search", "vector"]
+        }
+      }
+    },
+    {
+      "name": "Delete Vector",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8005/vectors/:id",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8005",
+          "path": ["vectors", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "your-uuid-here"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

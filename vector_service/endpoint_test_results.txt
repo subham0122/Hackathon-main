@@ -1,0 +1,90 @@
+
+🚀 ========================================================
+🚀  VECTOR SERVICE - ENDPOINT TESTING
+🚀 ========================================================
+📍 Base URL: http://localhost:8005
+
+============================================================
+TEST 1: Health Check
+============================================================
+Status Code: 200
+Response: {
+  "status": "healthy",
+  "service": "Vector Service"
+}
+
+============================================================
+TEST 2: Upsert Vectors
+============================================================
+Status Code: 500
+Response: {
+  "detail": "Failed to upsert vectors: Unexpected Response: 400 (Bad Request)\nRaw response content:\nb'{\"status\":{\"error\":\"Format error in JSON body: value test-001 is not a valid point ID, valid values are either an unsigned integer or a UUID\"},\"time\":0.0}'"
+}
+
+============================================================
+TEST 3: Search Vectors
+============================================================
+Status Code: 200
+Response: [
+  {
+    "id": "f072e071-7708-4f9a-8d57-2ffba9730216",
+    "score": 0.9999999,
+    "payload": {
+      "source": "test2.pdf",
+      "page": 2
+    }
+  },
+  {
+    "id": "909958fa-a91e-40f5-882b-463006f1ff82",
+    "score": 0.9999999,
+    "payload": {
+      "source": "test2.pdf",
+      "page": 2
+    }
+  },
+  {
+    "id": "81186789-1606-4577-a2be-9aef1c490a7f",
+    "score": 0.9999999,
+    "payload": {
+      "source": "test2.pdf",
+      "page": 2
+    }
+  },
+  {
+    "id": "f23dc019-c763-4734-8810-affd10c4c7dd",
+    "score": 0.9999999,
+    "payload": {
+      "source": "test2.pdf",
+      "page": 2
+    }
+  },
+  {
+    "id": "da81f830-47b1-4a40-9817-37281f28efd2",
+    "score": 0.9999999,
+    "payload": {
+      "source": "test2.pdf",
+      "page": 2
+    }
+  }
+]
+
+============================================================
+TEST 4: Delete Vector
+============================================================
+Status Code: 500
+Response: {
+  "detail": "Failed to delete vector"
+}
+
+============================================================
+📊 TEST SUMMARY
+============================================================
+✅ PASSED - Health Check
+❌ FAILED - Upsert Vectors
+✅ PASSED - Search Vectors
+❌ FAILED - Delete Vector
+
+============================================================
+⚠️  SOME TESTS FAILED
+============================================================
+
