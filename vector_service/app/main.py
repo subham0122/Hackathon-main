@@ -28,6 +28,7 @@ class SearchRequest(BaseModel):
     vector: List[float]
     top_k: int = 10
     threshold: float = 0.0
+    filter: Optional[Dict[str, Any]] = None
 
 class SearchResponseItem(BaseModel):
     id: str
@@ -72,7 +73,8 @@ async def search_vectors(request: SearchRequest):
     results = qdrant.search_vectors(
         vector=request.vector,
         top_k=request.top_k,
-        threshold=request.threshold
+        threshold=request.threshold,
+        filter_criteria=request.filter
     )
     return results
 

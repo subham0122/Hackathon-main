@@ -2,7 +2,7 @@ import os
 from typing import List, Dict, Any, Optional
 from qdrant_client import QdrantClient
 from qdrant_client.http import models
-from qdrant_client.http.models import Distance, VectorParams, PointStruct
+from qdrant_client.http.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
 
 class QdrantWrapper:
     def __init__(self, host: str = "qdrant", port: int = 6333, collection_name: str = "knowledge_base"):
@@ -49,17 +49,28 @@ class QdrantWrapper:
             print(f"Error upserting vectors: {e}")
             return str(e)
 
-    def search_vectors(self, vector: List[float], top_k: int = 10, threshold: float = 0.0) -> List[Dict[str, Any]]:
+    def search_vectors(self, vector: List[float], top_k: int = 10, threshold: float = 0.0, filter_criteria: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """
         Searches for similar vectors.
         Returns list of {"id": str, "score": float, "payload": dict}
         """
         try:
+            query_filter = None
+            if filter_criteria:
+                conditions = [
+                    FieldCondition(
+                        key=key,
+                        match=MatchValue(value=value)
+                    ) for key, value in filter_criteria.items()
+                ]
+                query_filter = Filter(must=conditions)
+
             results = self.client.search(
                 collection_name=self.collection_name,
                 query_vector=vector,
                 limit=top_k,
-                score_threshold=threshold
+                score_threshold=threshold,
+                query_filter=query_filter
             )
             
             return [
